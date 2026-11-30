@@ -1,0 +1,706 @@
+Script started on 2026-11-30 00:57:30+00:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="30"]
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo mkfs.ext4 -L ext4_elearning /dev/sdb[27m
+[7msudo mkfs.xfs  -L xfs_elearning  /dev/sdc[27m
+[7msudo mkfs.btrfs -L btrfs_nilai   /dev/sdd[27m[A[Asudo mkfs.ext4 -L ext4_elearning /dev/sdb
+sudo mkfs.xfs  -L xfs_elearning  /dev/sdc
+sudo mkfs.btrfs -L btrfs_nilai   /dev/sdd
+[?2004l[sudo] password for mhs: 
+mke2fs 1.47.0 (5-Feb-2023)
+Creating filesystem with 524288 4k blocks and 131072 inodes
+Filesystem UUID: 0e55a12a-01ae-46d4-b046-c6d77981cab8
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912
+
+Allocating group tables:  0/16     done                            
+Writing inode tables:  0/16     done                            
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information:  0/16     done
+
+Invalid value xfs_elearning for -L option
+Usage: mkfs.xfs
+/* blocksize */		[-b size=num]
+/* config file */	[-c options=xxx]
+/* metadata */		[-m crc=0|1,finobt=0|1,uuid=xxx,rmapbt=0|1,reflink=0|1,
+			    inobtcount=0|1,bigtime=0|1]
+/* data subvol */	[-d agcount=n,agsize=n,file,name=xxx,size=num,
+			    (sunit=value,swidth=value|su=num,sw=num|noalign),
+			    sectsize=num
+/* force overwrite */	[-f]
+/* inode size */	[-i perblock=n|size=num,maxpct=n,attr=0|1|2,
+			    projid32bit=0|1,sparse=0|1,nrext64=0|1]
+/* no discard */	[-K]
+/* log subvol */	[-l agnum=n,internal,size=num,logdev=xxx,version=n
+			    sunit=value|su=num,sectsize=num,lazy-count=0|1]
+/* label */		[-L label (maximum 12 characters)]
+/* naming */		[-n size=num,version=2|ci,ftype=0|1]
+/* no-op info only */	[-N]
+/* prototype file */	[-p fname]
+/* quiet */		[-q]
+/* realtime subvol */	[-r extsize=num,size=num,rtdev=xxx]
+/* sectorsize */	[-s size=num]
+/* version */		[-V]
+			devicename
+<devicename> is required unless -d name=xxx is given.
+<num> is xxx (bytes), xxxs (sectors), xxxb (fs blocks), xxxk (xxx KiB),
+      xxxm (xxx MiB), xxxg (xxx GiB), xxxt (xxx TiB) or xxxp (xxx PiB).
+<value> is xxx (512 byte blocks).
+btrfs-progs v6.6.3
+See https://btrfs.readthedocs.io for more information.
+
+Performing full device TRIM /dev/sdd (2.00GiB) ...
+NOTE: several default settings have changed in version 5.15, please make sure
+      this does not affect your deployments:
+      - DUP for metadata (-m dup)
+      - enabled no-holes (-O no-holes)
+      - enabled free-space-tree (-R free-space-tree)
+
+Label:              btrfs_nilai
+UUID:               ffe07380-4f0d-4e57-9439-7c1ff823b4fe
+Node size:          16384
+Sector size:        4096
+Filesystem size:    2.00GiB
+Block group profiles:
+  Data:             single            8.00MiB
+  Metadata:         DUP             102.38MiB
+  System:           DUP               8.00MiB
+SSD detected:       no
+Zoned device:       no
+Incompat features:  extref, skinny-metadata, no-holes, free-space-tree
+Runtime features:   free-space-tree
+Checksum:           crc32c
+Number of devices:  1
+Devices:
+   ID        SIZE  PATH    
+    1     2.00GiB  /dev/sdd
+
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [K]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [K]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [K]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [K]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo mkfs.xfs -L xfs_elearn /dev/sdc[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo mkfs.xfs -L xfs_elearn /dev/sdc
+[?2004lmeta-data=/dev/sdc               isize=512    agcount=4, agsize=131072 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=1, rmapbt=1
+         =                       reflink=1    bigtime=1 inobtcount=1 nrext64=0
+data     =                       bsize=4096   blocks=524288, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0, ftype=1
+log      =internal log           bsize=4096   blocks=16384, version=2
+         =                       sectsz=512   sunit=0 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo mkdir -p /mnt/ext4 /mnt/xfs /mnt/btrfs[27m
+[7msudo mount /dev/sdb /mnt/ext4[27m
+[7msudo mount /dev/sdc /mnt/xfs[27m
+[7msudo mount /dev/sdd /mnt/btrfs[27m
+[7msudo chown -R $USER:$USER /mnt/ext4 /mnt/xfs /mnt/btrfs[27m
+[7mdf -hT | grep /mnt[27m
+[7msudo blkid /dev/sdb /dev/sdc /dev/sdd[27m[A[A[A[A[A[Asudo mkdir -p /mnt/ext4 /mnt/xfs /mnt/btrfs
+sudo mount /dev/sdb /mnt/ext4
+sudo mount /dev/sdc /mnt/xfs
+sudo mount /dev/sdd /mnt/btrfs
+sudo chown -R $USER:$USER /mnt/ext4 /mnt/xfs /mnt/btrfs
+df -hT | grep /mnt
+sudo blkid /dev/sdb /dev/sdc /dev/sdd
+[?2004l/dev/sdb                          ext4   2.0G   24K  1.8G   1% [01;31m[K/mnt[m[K/ext4
+/dev/sdc                          xfs    2.0G   71M  1.9G   4% [01;31m[K/mnt[m[K/xfs
+/dev/sdd                          btrfs  2.0G  5.8M  1.8G   1% [01;31m[K/mnt[m[K/btrfs
+/dev/sdb: LABEL="ext4_elearning" UUID="0e55a12a-01ae-46d4-b046-c6d77981cab8" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/sdc: LABEL="xfs_elearn" UUID="c853807b-ab4e-4354-a10e-7750e40f458b" BLOCK_SIZE="512" TYPE="xfs"
+/dev/sdd: LABEL="btrfs_nilai" UUID="ffe07380-4f0d-4e57-9439-7c1ff823b4fe" UUID_SUB="3b8c0f56-ae0d-4e9a-8553-09a55b07ea82" BLOCK_SIZE="4096" TYPE="btrfs"
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mlsblk -f[27mlsblk -f
+[?2004lNAME                      FSTYPE      FSVER    LABEL          UUID                                   FSAVAIL FSUSE% MOUNTPOINTS
+sda                                                                                                                 
+├─sda1                                                                                                              
+├─sda2                    ext4        1.0                     d88e9925-4f96-49ac-8995-97c0a107e88a      1.7G     5% /boot
+└─sda3                    LVM2_member LVM2 001                gWw4bT-dXaO-xVgZ-1q2O-mr0T-MDcA-C0rGxT                
+  └─ubuntu--vg-ubuntu--lv ext4        1.0                     e35c9939-36bb-44aa-860e-5c3fdba178e6      5.2G    48% /
+sdb                       ext4        1.0      ext4_elearning 0e55a12a-01ae-46d4-b046-c6d77981cab8      1.8G     0% /mnt/ext4
+sdc                       xfs                  xfs_elearn     c853807b-ab4e-4354-a10e-7750e40f458b      1.9G     4% /mnt/xfs
+sdd                       btrfs                btrfs_nilai    ffe07380-4f0d-4e57-9439-7c1ff823b4fe      1.8G     0% /mnt/btrfs
+sde                                                                                                                 
+sdf                                                                                                                 
+sr0                                                                                                                 
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo cp /etc/fstab /etc/fstab.bak[27m
+[7mecho 'UUID=0e55a12a-01ae-46d4-b046-c6d77981cab8  /mnt/ext4   ext4   defaults,nofail  0 2' | sudo tee -a /etc/fstab[27m
+[7mecho 'UUID=c853807b-ab4e-4354-a10e-7750e40f458b  /mnt/xfs    xfs    defaults,nofail  0 2' | sudo tee -a /etc/fstab[27m
+[7mecho 'UUID=ffe07380-4f0d-4e57-9439-7c1ff823b4fe  /mnt/btrfs  btrfs  defaults,nofail  0 0' | sudo tee -a /etc/fstab[27m[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo cp /etc/fstab /etc/fstab.bak
+echo 'UUID=0e55a12a-01ae-46d4-b046-c6d77981cab8  /mnt/ext4   ext4   defaults,nofail  0 2' | sudo tee -a /etc/fstab
+echo 'UUID=c853807b-ab4e-4354-a10e-7750e40f458b  /mnt/xfs    xfs    defaults,nofail  0 2' | sudo tee -a /etc/fstab
+echo 'UUID=ffe07380-4f0d-4e57-9439-7c1ff823b4fe  /mnt/btrfs  btrfs  defaults,nofail  0 0' | sudo tee -a /etc/fstab
+[?2004lUUID=0e55a12a-01ae-46d4-b046-c6d77981cab8  /mnt/ext4   ext4   defaults,nofail  0 2
+UUID=c853807b-ab4e-4354-a10e-7750e40f458b  /mnt/xfs    xfs    defaults,nofail  0 2
+UUID=ffe07380-4f0d-4e57-9439-7c1ff823b4fe  /mnt/btrfs  btrfs  defaults,nofail  0 0
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo umount /mnt/ext4 /mnt/xfs /mnt/btrfs[27m
+[7msudo mount -a[27m
+[7mcat /etc/fstab[27m
+[7mdf -hT | grep /mnt[27m[A[A[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ sudo umount /mnt/ext4 /mnt/xfs /mnt/btrfs
+sudo mount -a
+cat /etc/fstab
+df -hT | grep /mnt
+[?2004lmount: (hint) your fstab has been modified, but systemd still uses
+       the old version; use 'systemctl daemon-reload' to reload.
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/ubuntu-vg/ubuntu-lv during curtin installation
+/dev/disk/by-id/dm-uuid-LVM-aIqrI1i3w45EdqfXwqfHjCkJ9HpnqeZzlQwfjYIuMDHUePWbKkoNJvT2NAgEK5qr / ext4 defaults 0 1
+# /boot was on /dev/sda2 during curtin installation
+/dev/disk/by-uuid/d88e9925-4f96-49ac-8995-97c0a107e88a /boot ext4 defaults 0 1
+/swap.img	none	swap	sw	0	0
+UUID=0e55a12a-01ae-46d4-b046-c6d77981cab8  /mnt/ext4   ext4   defaults,nofail  0 2
+UUID=c853807b-ab4e-4354-a10e-7750e40f458b  /mnt/xfs    xfs    defaults,nofail  0 2
+UUID=ffe07380-4f0d-4e57-9439-7c1ff823b4fe  /mnt/btrfs  btrfs  defaults,nofail  0 0
+/dev/sdb                          ext4   2.0G   24K  1.8G   1% [01;31m[K/mnt[m[K/ext4
+/dev/sdc                          xfs    2.0G   71M  1.9G   4% [01;31m[K/mnt[m[K/xfs
+/dev/sdd                          btrfs  2.0G  5.8M  1.8G   1% [01;31m[K/mnt[m[K/btrfs
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo dumpe2fs -h /dev/sdb | head -30[27m
+[7mxfs_info /mnt/xfs[27m
+[7msudo btrfs filesystem usage /mnt/btrfs[27m[A[Asudo dumpe2fs -h /dev/sdb | head -30
+xfs_info /mnt/xfs
+sudo btrfs filesystem usage /mnt/btrfs
+[?2004ldumpe2fs 1.47.0 (5-Feb-2023)
+Filesystem volume name:   ext4_elearning
+Last mounted on:          <not available>
+Filesystem UUID:          0e55a12a-01ae-46d4-b046-c6d77981cab8
+Filesystem magic number:  0xEF53
+Filesystem revision #:    1 (dynamic)
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype needs_recovery extent 64bit flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+Filesystem flags:         signed_directory_hash 
+Default mount options:    user_xattr acl
+Filesystem state:         clean
+Errors behavior:          Continue
+Filesystem OS type:       Linux
+Inode count:              131072
+Block count:              524288
+Reserved block count:     26214
+Overhead clusters:        26150
+Free blocks:              498132
+Free inodes:              131061
+First block:              0
+Block size:               4096
+Fragment size:            4096
+Group descriptor size:    64
+Reserved GDT blocks:      255
+Blocks per group:         32768
+Fragments per group:      32768
+Inodes per group:         8192
+Inode blocks per group:   512
+Flex block group size:    16
+Filesystem created:       Mon Nov 30 00:59:52 2026
+Last mount time:          Mon Nov 30 01:06:55 2026
+Last write time:          Mon Nov 30 01:06:55 2026
+meta-data=/dev/sdc               isize=512    agcount=4, agsize=131072 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=1, rmapbt=1
+         =                       reflink=1    bigtime=1 inobtcount=1 nrext64=0
+data     =                       bsize=4096   blocks=524288, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0, ftype=1
+log      =internal log           bsize=4096   blocks=16384, version=2
+         =                       sectsz=512   sunit=0 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+Overall:
+    Device size:		   2.00GiB
+    Device allocated:		 228.75MiB
+    Device unallocated:		   1.78GiB
+    Device missing:		     0.00B
+    Device slack:		     0.00B
+    Used:			 288.00KiB
+    Free (estimated):		   1.78GiB	(min: 917.62MiB)
+    Free (statfs, df):		   1.78GiB
+    Data ratio:			      1.00
+    Metadata ratio:		      2.00
+    Global reserve:		   5.50MiB	(used: 0.00B)
+    Multiple profiles:		        no
+
+Data,single: Size:8.00MiB, Used:0.00B (0.00%)
+   /dev/sdd	   8.00MiB
+
+Metadata,DUP: Size:102.38MiB, Used:128.00KiB (0.12%)
+   /dev/sdd	 204.75MiB
+
+System,DUP: Size:8.00MiB, Used:16.00KiB (0.20%)
+   /dev/sdd	  16.00MiB
+
+Unallocated:
+   /dev/sdd	   1.78GiB
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo systemctl daemon-reload[27m
+[7msudo mount -a[27m
+[7mcat /etc/fstab[27m
+[7mdf -hT | grep /mnt[27m[A[A[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ sudo systemctl daemon-reload
+sudo mount -a
+cat /etc/fstab
+df -hT | grep /mnt
+[?2004l# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/ubuntu-vg/ubuntu-lv during curtin installation
+/dev/disk/by-id/dm-uuid-LVM-aIqrI1i3w45EdqfXwqfHjCkJ9HpnqeZzlQwfjYIuMDHUePWbKkoNJvT2NAgEK5qr / ext4 defaults 0 1
+# /boot was on /dev/sda2 during curtin installation
+/dev/disk/by-uuid/d88e9925-4f96-49ac-8995-97c0a107e88a /boot ext4 defaults 0 1
+/swap.img	none	swap	sw	0	0
+UUID=0e55a12a-01ae-46d4-b046-c6d77981cab8  /mnt/ext4   ext4   defaults,nofail  0 2
+UUID=c853807b-ab4e-4354-a10e-7750e40f458b  /mnt/xfs    xfs    defaults,nofail  0 2
+UUID=ffe07380-4f0d-4e57-9439-7c1ff823b4fe  /mnt/btrfs  btrfs  defaults,nofail  0 0
+/dev/sdb                          ext4   2.0G   24K  1.8G   1% [01;31m[K/mnt[m[K/ext4
+/dev/sdc                          xfs    2.0G   71M  1.9G   4% [01;31m[K/mnt[m[K/xfs
+/dev/sdd                          btrfs  2.0G  5.8M  1.8G   1% [01;31m[K/mnt[m[K/btrfs
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo dumpe2fs -h /dev/sdb | head -30[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo dumpe2fs -h /dev/sdb | head -30
+[?2004ldumpe2fs 1.47.0 (5-Feb-2023)
+Filesystem volume name:   ext4_elearning
+Last mounted on:          <not available>
+Filesystem UUID:          0e55a12a-01ae-46d4-b046-c6d77981cab8
+Filesystem magic number:  0xEF53
+Filesystem revision #:    1 (dynamic)
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype needs_recovery extent 64bit flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+Filesystem flags:         signed_directory_hash 
+Default mount options:    user_xattr acl
+Filesystem state:         clean
+Errors behavior:          Continue
+Filesystem OS type:       Linux
+Inode count:              131072
+Block count:              524288
+Reserved block count:     26214
+Overhead clusters:        26150
+Free blocks:              498132
+Free inodes:              131061
+First block:              0
+Block size:               4096
+Fragment size:            4096
+Group descriptor size:    64
+Reserved GDT blocks:      255
+Blocks per group:         32768
+Fragments per group:      32768
+Inodes per group:         8192
+Inode blocks per group:   512
+Flex block group size:    16
+Filesystem created:       Mon Nov 30 00:59:52 2026
+Last mount time:          Mon Nov 30 01:06:55 2026
+Last write time:          Mon Nov 30 01:06:55 2026
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mxfs_info /mnt/xfs[27mxfs_info /mnt/xfs
+[?2004lmeta-data=/dev/sdc               isize=512    agcount=4, agsize=131072 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=1, rmapbt=1
+         =                       reflink=1    bigtime=1 inobtcount=1 nrext64=0
+data     =                       bsize=4096   blocks=524288, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0, ftype=1
+log      =internal log           bsize=4096   blocks=16384, version=2
+         =                       sectsz=512   sunit=0 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo btrfs filesystem usage /mnt/btrfs[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo btrfs filesystem usage /mnt/btrfs
+[?2004lOverall:
+    Device size:		   2.00GiB
+    Device allocated:		 228.75MiB
+    Device unallocated:		   1.78GiB
+    Device missing:		     0.00B
+    Device slack:		     0.00B
+    Used:			 288.00KiB
+    Free (estimated):		   1.78GiB	(min: 917.62MiB)
+    Free (statfs, df):		   1.78GiB
+    Data ratio:			      1.00
+    Metadata ratio:		      2.00
+    Global reserve:		   5.50MiB	(used: 0.00B)
+    Multiple profiles:		        no
+
+Data,single: Size:8.00MiB, Used:0.00B (0.00%)
+   /dev/sdd	   8.00MiB
+
+Metadata,DUP: Size:102.38MiB, Used:128.00KiB (0.12%)
+   /dev/sdd	 204.75MiB
+
+System,DUP: Size:8.00MiB, Used:16.00KiB (0.20%)
+   /dev/sdd	  16.00MiB
+
+Unallocated:
+   /dev/sdd	   1.78GiB
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mfor fs in ext4 xfs btrfs; do[27m
+[7m  echo "=== $fs tulis ==="[27m
+[7m  dd if=/dev/zero of=/mnt/$fs/besar.bin bs=1M count=500 conv=fdatasync[27m
+[7m  sync[27m
+[7m  echo 3 | sudo tee /proc/sys/vm/drop_caches > /dev/null[27m
+[7m  echo "=== $fs baca ==="[27m
+[7m  dd if=/mnt/$fs/besar.bin of=/dev/null bs=1M[27m
+[7mdone[27m[A[A[A[A[A[A[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ for fs in ext4 xfs btrfs; do
+  echo "=== $fs tulis ==="
+  dd if=/dev/zero of=/mnt/$fs/besar.bin bs=1M count=500 conv=fdatasync
+  sync
+  echo 3 | sudo tee /proc/sys/vm/drop_caches > /dev/null
+  echo "=== $fs baca ==="
+  dd if=/mnt/$fs/besar.bin of=/dev/null bs=1M
+done
+[?2004l=== ext4 tulis ===
+500+0 records in
+500+0 records out
+524288000 bytes (524 MB, 500 MiB) copied, 8.00969 s, 65.5 MB/s
+=== ext4 baca ===
+500+0 records in
+500+0 records out
+524288000 bytes (524 MB, 500 MiB) copied, 1.69436 s, 309 MB/s
+=== xfs tulis ===
+500+0 records in
+500+0 records out
+524288000 bytes (524 MB, 500 MiB) copied, 0.976405 s, 537 MB/s
+=== xfs baca ===
+500+0 records in
+500+0 records out
+524288000 bytes (524 MB, 500 MiB) copied, 0.88799 s, 590 MB/s
+=== btrfs tulis ===
+500+0 records in
+500+0 records out
+524288000 bytes (524 MB, 500 MiB) copied, 1.64627 s, 318 MB/s
+=== btrfs baca ===
+500+0 records in
+500+0 records out
+524288000 bytes (524 MB, 500 MiB) copied, 1.14014 s, 460 MB/s
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mrm -f /mnt/ext4/besar.bin /mnt/xfs/besar.bin /mnt/btrfs/besar.bin[27m
+[7mi=0[27m
+[7mfor urutan in "xfs btrfs ext4" "btrfs ext4 xfs" "ext4 xfs btrfs"; do[27m
+[7m  i=$((i+1))[27m
+[7m  for fs in $urutan; do[27m
+[7m    w=$(dd if=/dev/zero of=/mnt/$fs/besar.bin bs=1M count=500 conv=fdatasync 2>&1 | tail -1 | awk '{print $(NF-1), $NF}')[27m
+[7m    sync[27m
+[7m    echo 3 | sudo tee /proc/sys/vm/drop_caches > /dev/null[27m
+[7m    b=$(dd if=/mnt/$fs/besar.bin of=/dev/null bs=1M 2>&1 | tail -1 | awk '{print $(NF-1), $NF}')[27m
+[7m    rm -f /mnt/$fs/besar.bin[27m
+[7m    echo "ulangan $i | $fs | tulis: $w | baca: $b"[27m
+[7m  done[27m
+[7mdone[27m[A[A[A[A[A[A[A[A[A[A[A[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ rm -f /mnt/ext4/besar.bin /mnt/xfs/besar.bin /mnt/btrfs/besar.bin
+i=0
+for urutan in "xfs btrfs ext4" "btrfs ext4 xfs" "ext4 xfs btrfs"; do
+  i=$((i+1))
+  for fs in $urutan; do
+    w=$(dd if=/dev/zero of=/mnt/$fs/besar.bin bs=1M count=500 conv=fdatasync 2>&1 | tail -1 | awk '{print $(NF-1), $NF}')
+    sync
+    echo 3 | sudo tee /proc/sys/vm/drop_caches > /dev/null
+    b=$(dd if=/mnt/$fs/besar.bin of=/dev/null bs=1M 2>&1 | tail -1 | awk '{print $(NF-1), $NF}')
+    rm -f /mnt/$fs/besar.bin
+    echo "ulangan $i | $fs | tulis: $w | baca: $b"
+  done
+done
+[?2004lulangan 1 | xfs | tulis: 656 MB/s | baca: 596 MB/s
+ulangan 1 | btrfs | tulis: 281 MB/s | baca: 471 MB/s
+ulangan 1 | ext4 | tulis: 284 MB/s | baca: 560 MB/s
+ulangan 2 | btrfs | tulis: 300 MB/s | baca: 448 MB/s
+ulangan 2 | ext4 | tulis: 310 MB/s | baca: 420 MB/s
+ulangan 2 | xfs | tulis: 747 MB/s | baca: 607 MB/s
+ulangan 3 | ext4 | tulis: 327 MB/s | baca: 388 MB/s
+ulangan 3 | xfs | tulis: 823 MB/s | baca: 576 MB/s
+ulangan 3 | btrfs | tulis: 319 MB/s | baca: 488 MB/s
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mTIMEFORMAT=%R[27m
+[7mfor urutan in "ext4 xfs btrfs" "xfs btrfs ext4" "btrfs ext4 xfs"; do[27m
+[7m  for fs in $urutan; do[27m
+[7m    mkdir -p /mnt/$fs/kecil[27m
+[7m    t=$( { time ( for i in $(seq 1 5000); do echo "data $i" > /mnt/$fs/kecil/f_$i.txt; done; sync ) ; } 2>&1 )[27m
+[7m    echo "$fs | 5000 file kecil | $t detik"[27m
+[7m    rm -rf /mnt/$fs/kecil[27m
+[7m  done[27m
+[7mdone[27m[A[A[A[A[A[A[A[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ TIMEFORMAT=%R
+for urutan in "ext4 xfs btrfs" "xfs btrfs ext4" "btrfs ext4 xfs"; do
+  for fs in $urutan; do
+    mkdir -p /mnt/$fs/kecil
+    t=$( { time ( for i in $(seq 1 5000); do echo "data $i" > /mnt/$fs/kecil/f_$i.txt; done; sync ) ; } 2>&1 )
+    echo "$fs | 5000 file kecil | $t detik"
+    rm -rf /mnt/$fs/kecil
+  done
+done
+[?2004lext4 | 5000 file kecil | 0.947 detik
+xfs | 5000 file kecil | 1.685 detik
+btrfs | 5000 file kecil | 1.266 detik
+xfs | 5000 file kecil | 1.315 detik
+btrfs | 5000 file kecil | 1.200 detik
+ext4 | 5000 file kecil | 1.195 detik
+btrfs | 5000 file kecil | 1.235 detik
+ext4 | 5000 file kecil | 1.195 detik
+xfs | 5000 file kecil | 1.841 detik
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo btrfs subvolume create /mnt/btrfs/nilai[27m
+[7mecho "NIM 001 : A" > /mnt/btrfs/nilai/nilai_mk1.txt[27m
+[7mecho "NIM 002 : B" >> /mnt/btrfs/nilai/nilai_mk1.txt[27m
+[7mls -l /mnt/btrfs/nilai[27m
+[7mcat /mnt/btrfs/nilai/nilai_mk1.txt[27m
+
+[7msudo btrfs subvolume snapshot -r /mnt/btrfs/nilai /mnt/btrfs/snap_nilai_1[27m
+[7msudo btrfs subvolume list /mnt/btrfs[27m[A[A[A[A[A[A[Asudo btrfs subvolume create /mnt/btrfs/nilai
+echo "NIM 001 : A" > /mnt/btrfs/nilai/nilai_mk1.txt
+echo "NIM 002 : B" >> /mnt/btrfs/nilai/nilai_mk1.txt
+ls -l /mnt/btrfs/nilai
+cat /mnt/btrfs/nilai/nilai_mk1.txt
+
+sudo btrfs subvolume snapshot -r /mnt/btrfs/nilai /mnt/btrfs/snap_nilai_1
+sudo btrfs subvolume list /mnt/btrfs
+[?2004lCreate subvolume '/mnt/btrfs/nilai'
+bash: /mnt/btrfs/nilai/nilai_mk1.txt: Permission denied
+bash: /mnt/btrfs/nilai/nilai_mk1.txt: Permission denied
+total 0
+cat: /mnt/btrfs/nilai/nilai_mk1.txt: No such file or directory
+Create a readonly snapshot of '/mnt/btrfs/nilai' in '/mnt/btrfs/snap_nilai_1'
+ID 256 gen 26 top level 5 path nilai
+ID 257 gen 26 top level 5 path snap_nilai_1
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo btrfs subvolume delete /mnt/btrfs/snap_nilai_1[27m
+[7msudo chown -R $USER:$USER /mnt/btrfs/nilai[27m
+[7mls -ld /mnt/btrfs/nilai[27m[A[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ sudo btrfs subvolume delete /mnt/btrfs/snap_nilai_1
+sudo chown -R $USER:$USER /mnt/btrfs/nilai
+ls -ld /mnt/btrfs/nilai
+[?2004lDelete subvolume 257 (no-commit): '/mnt/btrfs/snap_nilai_1'
+drwxr-xr-x 1 mhs mhs 0 Nov 30 01:15 [0m[01;34m/mnt/btrfs/nilai[0m
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mecho "NIM 001 : A" > /mnt/btrfs/nilai/nilai_mk1.txt[27m
+[7mecho "NIM 002 : B" >> /mnt/btrfs/nilai/nilai_mk1.txt[27m
+[7mls -l /mnt/btrfs/nilai[27m
+[7mcat /mnt/btrfs/nilai/nilai_mk1.txt[27m[A[A[Aecho "NIM 001 : A" > /mnt/btrfs/nilai/nilai_mk1.txt
+echo "NIM 002 : B" >> /mnt/btrfs/nilai/nilai_mk1.txt
+ls -l /mnt/btrfs/nilai
+cat /mnt/btrfs/nilai/nilai_mk1.txt
+[?2004ltotal 4
+-rw-rw-r-- 1 mhs mhs 24 Nov 30 01:16 nilai_mk1.txt
+NIM 001 : A
+NIM 002 : B
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo btrfs subvolume snapshot -r /mnt/btrfs/nilai /mnt/btrfs/snap_nilai_1[27m
+[7msudo btrfs subvolume list /mnt/btrfs[27m[Asudo btrfs subvolume snapshot -r /mnt/btrfs/nilai /mnt/btrfs/snap_nilai_1
+sudo btrfs subvolume list /mnt/btrfs
+[?2004lCreate a readonly snapshot of '/mnt/btrfs/nilai' in '/mnt/btrfs/snap_nilai_1'
+ID 256 gen 27 top level 5 path nilai
+ID 258 gen 27 top level 5 path snap_nilai_1
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mrm /mnt/btrfs/nilai/nilai_mk1.txt[27m
+[7mls /mnt/btrfs/nilai[27m
+[7msudo btrfs subvolume snapshot /mnt/btrfs/snap_nilai_1 /mnt/btrfs/nilai_pulih[27m
+[7mcat /mnt/btrfs/nilai_pulih/nilai_mk1.txt[27m[A[A[Arm /mnt/btrfs/nilai/nilai_mk1.txt
+ls /mnt/btrfs/nilai
+sudo btrfs subvolume snapshot /mnt/btrfs/snap_nilai_1 /mnt/btrfs/nilai_pulih
+cat /mnt/btrfs/nilai_pulih/nilai_mk1.txt
+[?2004lCreate a snapshot of '/mnt/btrfs/snap_nilai_1' in '/mnt/btrfs/nilai_pulih'
+NIM 001 : A
+NIM 002 : B
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mecho "coba ubah" > /mnt/btrfs/snap_nilai_1/nilai_mk1.txt[27m
+[7msudo btrfs scrub start -B /mnt/btrfs[27m[Aecho "coba ubah" > /mnt/btrfs/snap_nilai_1/nilai_mk1.txt
+sudo btrfs scrub start -B /mnt/btrfs
+[?2004lbash: /mnt/btrfs/snap_nilai_1/nilai_mk1.txt: Read-only file system
+Starting scrub on devid 1
+scrub done for ffe07380-4f0d-4e57-9439-7c1ff823b4fe
+Scrub started:    Mon Nov 30 01:18:41 2026
+Status:           finished
+Duration:         0:00:00
+Total to scrub:   384.00KiB
+Rate:             384.00KiB/s
+Error summary:    no errors found
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mlsblk /dev/sde /dev/sdf[27mlsblk /dev/sde /dev/sdf
+[?2004lNAME
+    MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+sde   8:64   0   2G  0 disk 
+sdf   8:80   0   2G  0 disk 
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo mdadm --create /dev/md0 --level=1 --raid-devices=2 /dev/sde /dev/sdf[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo mdadm --create /dev/md0 --level=1 --raid-devices=2 /dev/sde /dev/sdf
+[?2004lmdadm: Note: this array has metadata at the start and
+    may not be suitable as a boot device.  If you plan to
+    store '/boot' on this device please ensure that
+    your boot-loader understands md/v1.x metadata, or use
+    --metadata=0.90
+Continue creating array? y
+mdadm: Defaulting to version 1.2 metadata
+mdadm: array /dev/md0 started.
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mcat /proc/mdstat[27m
+[7msudo mdadm --detail /dev/md0[27m[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ cat /proc/mdstat
+sudo mdadm --detail /dev/md0
+[?2004lPersonalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md0 : active raid1 sdf[1] sde[0]
+      2094080 blocks super 1.2 [2/2] [UU]
+      
+unused devices: <none>
+/dev/md0:
+           Version : 1.2
+     Creation Time : Mon Nov 30 01:19:12 2026
+        Raid Level : raid1
+        Array Size : 2094080 (2045.00 MiB 2144.34 MB)
+     Used Dev Size : 2094080 (2045.00 MiB 2144.34 MB)
+      Raid Devices : 2
+     Total Devices : 2
+       Persistence : Superblock is persistent
+
+       Update Time : Mon Nov 30 01:19:23 2026
+             State : clean 
+    Active Devices : 2
+   Working Devices : 2
+    Failed Devices : 0
+     Spare Devices : 0
+
+Consistency Policy : resync
+
+              Name : srv-akademik-250660121064:0  (local to host srv-akademik-250660121064)
+              UUID : 7f81fa6e:068b626e:a0d521bd:fa57ae4e
+            Events : 17
+
+    Number   Major   Minor   RaidDevice State
+       0       8       64        0      active sync   /dev/sde
+       1       8       80        1      active sync   /dev/sdf
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [K]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [K]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo mkfs.ext4 /dev/md0[27m
+[7msudo mkdir -p /mnt/raid1[27m
+[7msudo mount /dev/md0 /mnt/raid1[27m
+[7msudo chown $USER:$USER /mnt/raid1[27m
+[7mecho "materi e-learning" > /mnt/raid1/materi.txt[27m
+[7mcat /mnt/raid1/materi.txt[27m
+[7mdf -hT | grep raid1[27m[A[A[A[A[A[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ sudo mkfs.ext4 /dev/md0
+sudo mkdir -p /mnt/raid1
+sudo mount /dev/md0 /mnt/raid1
+sudo chown $USER:$USER /mnt/raid1
+echo "materi e-learning" > /mnt/raid1/materi.txt
+cat /mnt/raid1/materi.txt
+df -hT | grep raid1
+[?2004lmke2fs 1.47.0 (5-Feb-2023)
+Creating filesystem with 523520 4k blocks and 131072 inodes
+Filesystem UUID: 390a9d6f-e602-4f51-9002-af04817f907f
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912
+
+Allocating group tables:  0/16     done                            
+Writing inode tables:  0/16     done                            
+Creating journal (8192 blocks): done
+Writing superblocks and filesystem accounting information:  0/16     done
+
+materi e-learning
+/dev/md0                          ext4   2.0G   28K  1.9G   1% /mnt/[01;31m[Kraid1[m[K
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo mdadm /dev/md0 --fail /dev/sdf[27m
+[7msudo mdadm /dev/md0 --remove /dev/sdf[27m
+[7mcat /proc/mdstat[27m
+[7mcat /mnt/raid1/materi.txt[27m[A[A[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ sudo mdadm /dev/md0 --fail /dev/sdf
+sudo mdadm /dev/md0 --remove /dev/sdf
+cat /proc/mdstat
+cat /mnt/raid1/materi.txt
+[?2004lmdadm: set /dev/sdf faulty in /dev/md0
+mdadm: hot removed /dev/sdf from /dev/md0
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md0 : active raid1 sde[0]
+      2094080 blocks super 1.2 [2/1] [U_]
+      
+unused devices: <none>
+materi e-learning
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo mdadm --detail /dev/md0[27msudo mdadm --detail /dev/md0
+[?2004l/dev/md0:
+           Version : 1.2
+     Creation Time : Mon Nov 30 01:19:12 2026
+        Raid Level : raid1
+        Array Size : 2094080 (2045.00 MiB 2144.34 MB)
+     Used Dev Size : 2094080 (2045.00 MiB 2144.34 MB)
+      Raid Devices : 2
+     Total Devices : 1
+       Persistence : Superblock is persistent
+
+       Update Time : Mon Nov 30 01:21:28 2026
+             State : clean, degraded 
+    Active Devices : 1
+   Working Devices : 1
+    Failed Devices : 0
+     Spare Devices : 0
+
+Consistency Policy : resync
+
+              Name : srv-akademik-250660121064:0  (local to host srv-akademik-250660121064)
+              UUID : 7f81fa6e:068b626e:a0d521bd:fa57ae4e
+            Events : 26
+
+    Number   Major   Minor   RaidDevice State
+       0       8       64        0      active sync   /dev/sde
+       -       0        0        1      removed
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo mdadm /dev/md0 --add /dev/sdf[27m
+[7mcat /proc/mdstat[27m[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ sudo mdadm /dev/md0 --add /dev/sdf
+cat /proc/mdstat
+[?2004lmdadm: added /dev/sdf
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md0 : active raid1 sdf[2] sde[0]
+      2094080 blocks super 1.2 [2/1] [U_]
+      [>....................]  recovery =  0.1% (3904/2094080) finish=8.8min speed=3904K/sec
+      
+unused devices: <none>
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo mdadm --detail /dev/md0[27msudo mdadm --detail /dev/md0
+[?2004l/dev/md0:
+           Version : 1.2
+     Creation Time : Mon Nov 30 01:19:12 2026
+        Raid Level : raid1
+        Array Size : 2094080 (2045.00 MiB 2144.34 MB)
+     Used Dev Size : 2094080 (2045.00 MiB 2144.34 MB)
+      Raid Devices : 2
+     Total Devices : 2
+       Persistence : Superblock is persistent
+
+       Update Time : Mon Nov 30 01:22:30 2026
+             State : clean 
+    Active Devices : 2
+   Working Devices : 2
+    Failed Devices : 0
+     Spare Devices : 0
+
+Consistency Policy : resync
+
+              Name : srv-akademik-250660121064:0  (local to host srv-akademik-250660121064)
+              UUID : 7f81fa6e:068b626e:a0d521bd:fa57ae4e
+            Events : 49
+
+    Number   Major   Minor   RaidDevice State
+       0       8       64        0      active sync   /dev/sde
+       2       8       80        1      active sync   /dev/sdf
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mls /mnt/raid1[27m
+[7mrm /mnt/raid1/materi.txt[27m
+[7mls /mnt/raid1[27m
+[7mcat /proc/mdstat[27m[A[A[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ ls /mnt/raid1
+rm /mnt/raid1/materi.txt
+ls /mnt/raid1
+cat /proc/mdstat
+[?2004l[0m[01;34mlost+found[0m  materi.txt
+[0m[01;34mlost+found[0m
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md0 : active raid1 sdf[2] sde[0]
+      2094080 blocks super 1.2 [2/2] [UU]
+      
+unused devices: <none>
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7msudo mdadm --detail --scan | sudo tee -a /etc/mdadm/mdadm.conf[27m
+[7msudo update-initramfs -u[27m
+[7mcat /etc/mdadm/mdadm.conf[27m[A[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ sudo mdadm --detail --scan | sudo tee -a /etc/mdadm/mdadm.conf
+sudo update-initramfs -u
+cat /etc/mdadm/mdadm.conf
+[?2004lARRAY /dev/md0 metadata=1.2 UUID=7f81fa6e:068b626e:a0d521bd:fa57ae4e
+update-initramfs: Generating /boot/initrd.img-6.8.0-146-generic
+exit
+# mdadm.conf
+#
+# !NB! Run update-initramfs -u after updating this file.
+# !NB! This will ensure that initramfs has an uptodate copy.
+#
+# Please refer to mdadm.conf(5) for information about this file.
+#
+
+# by default (built-in), scan all partitions (/proc/partitions) and all
+# containers for MD superblocks. alternatively, specify devices to scan, using
+# wildcards if desired.
+#DEVICE partitions containers
+
+# automatically tag new arrays as belonging to the local system
+HOMEHOST <system>
+
+# instruct the monitoring daemon where to send mail alerts
+MAILADDR root
+
+# definitions of existing MD arrays
+
+# This configuration was auto-generated on Wed, 09 Sep 2026 06:37:15 +0000 by mkconf
+ARRAY /dev/md0 metadata=1.2 UUID=7f81fa6e:068b626e:a0d521bd:fa57ae4e
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mmkdir -p ~/k4_artefak[27m
+[7mcp ~/k4_log.txt ~/k4_artefak/[27m
+[7mcp /etc/fstab ~/k4_artefak/fstab.txt[27m
+[7mcp /etc/mdadm/mdadm.conf ~/k4_artefak/mdadm.conf.txt[27m
+[7mls -l ~/k4_artefak[27m[A[A[A[A]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ mkdir -p ~/k4_artefak
+cp ~/k4_log.txt ~/k4_artefak/
+cp /etc/fstab ~/k4_artefak/fstab.txt
+cp /etc/mdadm/mdadm.conf ~/k4_artefak/mdadm.conf.txt
+ls -l ~/k4_artefak
+[?2004ltotal 44
+-rw-r--r-- 1 mhs mhs   906 Nov 30 01:24 fstab.txt
+-rw-rw-r-- 1 mhs mhs 36864 Nov 30 01:24 k4_log.txt
+-rw-r--r-- 1 mhs mhs   757 Nov 30 01:24 mdadm.conf.txt
+[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ [7mtail -3 ~/k4_artefak/k4_log.txt[27mtail -3 ~/k4_artefak/k4_log.txt
+[?2004lcat /etc/mdadm/mdadm.conf
+[?2004lARRAY /dev/md0 metadata=1.2 UUID=7f81fa6e:068b626e:a0d521bd:fa57ae4e
+update-initramfs: Generating /boot/init[?2004h]0;mhs@srv-akademik-250660121064: ~[01;32mmhs@srv-akademik-250660121064[00m:[01;34m~[00m$ exit
+[?2004lexit
+
+Script done on 2026-11-30 01:26:09+00:00 [COMMAND_EXIT_CODE="0"]
